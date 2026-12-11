@@ -72,7 +72,7 @@ export default function RootLayout({ children }) {
         <footer className="footer">
           <div className="footer__top">
             <div><div className="footer__brand">STUSH</div><p className="footer__desc">An editorial house from Atlanta. Pieces for the room, the runway and the people who refuse to dress for everyone else.</p></div>
-            <div><div className="footer__heading">Shop</div><a href="/shop" className="footer__link">The Wardrobe</a><a href="/collections/women" className="footer__link">Women</a><a href="/collections/outerwear" className="footer__link">Outerwear</a><a href="/cart" className="footer__link">Your Bag</a><a href="/collections" className="footer__link">Collections</a></div>
+            <div><div className="footer__heading">Shop</div><a href="/shop" className="footer__link">The Wardrobe</a><a href="/collections/women" className="footer__link">Women</a><a href="/collections/outerwear" className="footer__link">Outerwear</a><a href="/ambassadors" className="footer__link">Become an Ambassador</a><a href="/cart" className="footer__link">Your Bag</a><a href="/collections" className="footer__link">Collections</a></div>
             <div><div className="footer__heading">Editorial</div><a href="/lookbook" className="footer__link">Lookbook</a><a href="/journal" className="footer__link">Journal</a><a href="/#society" className="footer__link">The Society</a></div>
             <div><div className="footer__heading">House</div><a href="/forms/inquiry" className="footer__link">Client Services</a><a href="/forms/influencer" className="footer__link">Creative Partnerships</a><a href="/forms/sponsor" className="footer__link">Brand Partnerships</a><span className="footer__link">Atlanta · Global Delivery</span></div>
           </div>

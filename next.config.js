@@ -36,6 +36,10 @@ const nextConfig = {
       { source: '/collections/essentials', destination: '/shop', permanent: false },
       { source: '/collections/accessories', destination: '/shop', permanent: false },
       { source: '/sale', destination: '/shop', permanent: false },
+      // Ambassador program link saved in the program records + QR cards.
+      { source: '/ambassadors', destination: '/forms/ambassador', permanent: false },
+      { source: '/ambassador', destination: '/forms/ambassador', permanent: false },
+      { source: '/apply', destination: '/forms/ambassador', permanent: false },
       { source: '/collections/the-outerwear-vault', destination: '/collections/outerwear', permanent: true },
       { source: '/collections/the-sets-edit', destination: '/shop', permanent: true },
     ];

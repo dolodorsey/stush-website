@@ -206,6 +206,6 @@ html.stush-bag-open button[aria-label="Get STUSH app"],html.stush-sheet-open but
   .sf-card__sheet-head small s{color:var(--bag-ink);opacity:.45;font-weight:400}
   .sf-card__sheet-head button{width:40px;height:40px;border:1px solid var(--bag-line);border-radius:50%;background:#fff;font-size:20px;cursor:pointer}
   .sf-card .sf-card__opt button{min-width:52px!important;min-height:46px!important;font-size:13px!important}
-  .sf-card .sf-swatch{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+  .sf-card__panel .sf-swatch{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
   .sf-card.is-open .sf-card__add{display:none}
 }

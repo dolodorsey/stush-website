@@ -1,0 +1,91 @@
+/* ============================================================
+   STUSH Winter (2026-12-11) — snow, drifts, frost, midnight edit.
+   Homepage film (.flag-hero) untouched: snow rests while it plays.
+   ============================================================ */
+:root{
+  --w-ice:#d7e7f3;
+  --w-frost:rgba(236,244,250,.78);
+  --w-midnight:#0b1119;
+  --w-midnight-2:#132031;
+  --w-snow:#fbfdff;
+  /* Snowdrift silhouette used on the sale band, Winter Edit and footer. */
+  --w-drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23fbfdff' d='M0 40V22c38-9 70-14 104-9 30 5 52 15 88 13 42-3 60-20 104-20 40 0 58 16 98 17 46 1 66-19 114-18 44 1 58 17 100 18 44 1 64-15 108-15 42 0 62 13 100 13 42 0 66-17 110-16 38 1 58 13 94 13 34 0 56-9 80-12 40-5 66 3 100 11v26z'/%3E%3C/svg%3E");
+  --w-flakes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='1.2' stroke-linecap='round'%3E%3Cg transform='translate(34 38)'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M-3-7.5L0-10 3-7.5M-3 7.5L0 10 3 7.5'/%3E%3C/g%3E%3Cg transform='translate(118 104) scale(.7)'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M-3-7.5L0-10 3-7.5M-3 7.5L0 10 3 7.5'/%3E%3C/g%3E%3Cg transform='translate(126 26) scale(.45)'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3C/g%3E%3Cg transform='translate(52 132) scale(.5)'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Snowfall canvas ---------- */
+.snowfall{position:fixed;inset:0;z-index:1200;pointer-events:none;opacity:1;transition:opacity .9s ease}
+.snowfall.is-resting{opacity:0}
+@media print{.snowfall{display:none}}
+
+/* ---------- One spelling: STUSH ---------- */
+.nav__logo{font-style:normal!important;letter-spacing:.16em!important;font-weight:500!important;font-size:22px!important}
+.footer__brand{font-style:normal!important;letter-spacing:.14em!important}
+
+/* ---------- Frosted chrome ---------- */
+.nav{box-shadow:inset 0 -1px 0 rgba(215,231,243,.16)}
+.sf-bar--sticky{background:rgba(240,244,247,.82)!important;backdrop-filter:blur(14px) saturate(1.1)!important;border-bottom:1px solid rgba(150,175,195,.28)!important}
+.sf-kicker--winter::before{content:'❄';display:inline-block;margin-right:8px;color:#7fa6c4;font-size:1.25em;line-height:0;transform:translateY(1px)}
+
+/* ---------- Sale band: winter red under fresh snow ---------- */
+.sale-band{position:relative;overflow:visible;background:
+  var(--w-flakes),
+  radial-gradient(120% 140% at 15% 0%,#d61e2d 0%,#a50f1c 48%,#6c0912 100%)!important;
+  background-size:160px 160px,auto!important;
+  padding-top:clamp(30px,3.4vw,42px)!important}
+.sale-band::before{content:'';position:absolute;left:0;right:0;top:-1px;height:18px;background:var(--w-drift) top/100% 100% no-repeat;transform:scaleY(-1);filter:drop-shadow(0 3px 3px rgba(60,0,8,.25));pointer-events:none}
+.sale-band__kicker::before,.sale-band__kicker::after{content:'❄';margin:0 10px;opacity:.85}
+.sale-band__main em,.sale-band__bogo em{text-shadow:0 0 22px rgba(255,255,255,.35)}
+
+/* ---------- Winter Edit: midnight section ---------- */
+.winter-edit{position:relative;padding:clamp(58px,7vw,96px) clamp(16px,4vw,56px) clamp(54px,6vw,84px);color:#eef4f9;background:
+  var(--w-flakes),
+  radial-gradient(90% 70% at 85% 0%,rgba(127,166,196,.28) 0%,transparent 60%),
+  linear-gradient(180deg,var(--w-midnight-2) 0%,var(--w-midnight) 100%);background-size:160px 160px,auto,auto}
+.winter-edit::before{content:'';position:absolute;left:0;right:0;top:-1px;height:22px;background:var(--w-drift) top/100% 100% no-repeat;transform:scaleY(-1);pointer-events:none}
+.winter-edit .sf-head h2{color:#fbfdff}
+.winter-edit .sf-head p{margin:10px 0 0;max-width:46ch;color:rgba(238,244,249,.72);font-size:14px;line-height:1.6}
+.winter-edit .sf-kicker{color:var(--w-ice)!important}
+.winter-edit .sf-link{color:var(--w-ice)!important;border-color:rgba(215,231,243,.5)!important}
+.winter-edit .sf-card__media{background:#e9eef2!important;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.winter-edit .sf-card__meta,.winter-edit .sf-card__name{color:#eef4f9!important}
+.winter-edit .sf-card__price s{color:rgba(238,244,249,.55)}
+.winter-edit .sf-card__price b{color:#ff6b77}
+.winter-edit .sf-swatch{border-color:rgba(255,255,255,.4)!important;box-shadow:inset 0 0 0 2px var(--w-midnight)}
+.winter-edit .sf-swatch.is-picked{box-shadow:inset 0 0 0 2px var(--w-midnight),0 0 0 2px #fbfdff!important}
+.winter-edit .sf-card__one-color{color:#eef4f9}
+
+/* ---------- Cards: frost on the sale flag, cold glint on hover ---------- */
+.sf-card__flag--sale::before{content:'❄ '}
+.sf-card__media::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);transform:translateX(-120%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+@media(hover:hover){.sf-card:hover .sf-card__media::after{transform:translateX(120%)}}
+.sf-card .sf-card__panel{z-index:5}
+
+/* ---------- Category tiles: frost edge ---------- */
+.sf-tile{box-shadow:inset 0 0 0 1px rgba(215,231,243,.22)}
+.sf-tile__veil{background:linear-gradient(180deg,rgba(11,17,25,.05) 30%,rgba(11,17,25,.72) 100%)!important}
+
+/* ---------- PDP: winter tag + frosted buy box ---------- */
+.pdp__sale-tag::before{content:'❄ '}
+.pdp__bogo{border-color:rgba(215,231,243,.35)!important;background:linear-gradient(135deg,rgba(192,22,36,.22),rgba(127,166,196,.12))!important}
+
+/* ---------- Bag: snow on the summary ---------- */
+.bag-drawer__head strong::after{content:' ❄';font-size:.6em;color:#7fa6c4;vertical-align:middle}
+.bag-summary{position:relative}
+.bag-summary::before{content:'';position:absolute;left:0;right:0;top:-13px;height:14px;background:var(--w-drift) bottom/100% 100% no-repeat;filter:drop-shadow(0 -1px 0 rgba(150,175,195,.35));pointer-events:none}
+
+/* ---------- Footer: buried in a drift ---------- */
+.footer{position:relative;background:
+  var(--w-flakes),
+  linear-gradient(180deg,#0b1119 0%,#080809 70%)!important;background-size:160px 160px,auto!important}
+.footer::before{content:'';position:absolute;left:0;right:0;top:-1px;height:28px;background:var(--w-drift) top/100% 100% no-repeat;transform:scaleY(-1);pointer-events:none}
+
+/* ---------- Mobile menu ---------- */
+.stush-mobile-menu__sale::before{content:'❄ '}
+
+@media(max-width:700px){
+  .sale-band::before{height:12px}
+  .winter-edit::before{height:14px}
+  .footer::before{height:18px}
+}
+@media(prefers-reduced-motion:reduce){.sf-card__media::after{display:none}}

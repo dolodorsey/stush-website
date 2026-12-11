@@ -17,6 +17,7 @@ import './stush-intake-directory.css';
 import './shop-first.css';
 import './install-prompt.css';
 import './bag-and-sale.css';
+import './winter.css';
 import { Bodoni_Moda, DM_Mono, DM_Sans } from 'next/font/google';
 import MobileMenu from '@/components/MobileMenu';
 import NavScroll from '@/components/NavScroll';
@@ -24,6 +25,7 @@ import ExperienceLayer from '@/components/ExperienceLayer';
 import InstallAppPrompt from '@/components/InstallAppPrompt';
 import { CartProvider } from '@/components/CartProvider';
 import CartDrawer, { BagButton } from '@/components/CartDrawer';
+import Snowfall from '@/components/Snowfall';
 
 const serif = Bodoni_Moda({ subsets: ['latin'], weight: ['400','500','600','700'], style: ['normal','italic'], variable: '--font-stush-serif', display: 'swap' });
 const sans = DM_Sans({ subsets: ['latin'], weight: ['300','400','500','700'], variable: '--font-stush-sans', display: 'swap' });
@@ -47,7 +49,7 @@ const NAV = [
   { label: 'Lookbook', href: '/lookbook' },
   { label: 'Journal', href: '/journal' },
 ];
-const ANNOUNCE_LINES = ['FW26 — Dressed for the Room','Fall Essentials incoming','From Atlanta. For the World.','The Society receives first access'];
+const ANNOUNCE_LINES = ['Winter Sale — 25% off everything','Buy one, get one 50% off','From Atlanta. For the World.','The Society receives first access'];
 
 export default function RootLayout({ children }) {
   return (
@@ -58,17 +60,18 @@ export default function RootLayout({ children }) {
         <aside className="announce" aria-label="Site announcements"><div className="announce__track">{[0,1].map(loop=><span key={loop} aria-hidden={loop===1}>{ANNOUNCE_LINES.map((line,i)=><span className="announce__item" key={`${loop}-${i}`}>{line}<span className="announce__dot"/></span>)}</span>)}</div></aside>
         <NavScroll />
         <nav className="nav" aria-label="Primary">
-          <a href="/" className="nav__logo">Stush</a>
+          <a href="/" className="nav__logo">STUSH</a>
           <ul className="nav__links">{NAV.map(n=><li key={n.label}><a href={n.href} className="nav__link">{n.label}</a></li>)}<li><BagButton /></li></ul>
           <BagButton className="nav__link nav__link--bag nav__bag-mobile" />
           <MobileMenu />
         </nav>
         <main>{children}</main>
+        <Snowfall />
         <CartDrawer />
         <InstallAppPrompt />
         <footer className="footer">
           <div className="footer__top">
-            <div><div className="footer__brand">Stush</div><p className="footer__desc">An editorial house from Atlanta. Pieces for the room, the runway and the people who refuse to dress for everyone else.</p></div>
+            <div><div className="footer__brand">STUSH</div><p className="footer__desc">An editorial house from Atlanta. Pieces for the room, the runway and the people who refuse to dress for everyone else.</p></div>
             <div><div className="footer__heading">Shop</div><a href="/shop" className="footer__link">The Wardrobe</a><a href="/collections/women" className="footer__link">Women</a><a href="/collections/outerwear" className="footer__link">Outerwear</a><a href="/cart" className="footer__link">Your Bag</a><a href="/collections" className="footer__link">Collections</a></div>
             <div><div className="footer__heading">Editorial</div><a href="/lookbook" className="footer__link">Lookbook</a><a href="/journal" className="footer__link">Journal</a><a href="/#society" className="footer__link">The Society</a></div>
             <div><div className="footer__heading">House</div><a href="/forms/inquiry" className="footer__link">Client Services</a><a href="/forms/influencer" className="footer__link">Creative Partnerships</a><a href="/forms/sponsor" className="footer__link">Brand Partnerships</a><span className="footer__link">Atlanta · Global Delivery</span></div>

@@ -32,7 +32,7 @@ export default async function CollectionsPage() {
         className="page-head page-head--collection page-head--collections-index stush-house-backdrop stush-house-backdrop--page-head"
         style={{ '--stush-house-bg': `url(${STUSH_HOUSE_WORLD.dressingRoom.src})` }}
       >
-        <span className="page-head__crumb"><a href="/">Stush</a> / Collections</span>
+        <span className="page-head__crumb"><a href="/">STUSH</a> / Collections</span>
         <span className="page-head__season">FALL / WINTER 26</span>
         <h1 className="page-head__title">Shop by <em>Wardrobe</em></h1>
         <p className="collection-intro">Five rooms and one women’s edit: outerwear, hoodies & crews, jerseys & polos, tees & tanks and bottoms. Everything is 25% off for the Winter Sale.</p>

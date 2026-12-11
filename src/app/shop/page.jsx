@@ -20,7 +20,7 @@ export default async function ShopPage() {
   return (
     <div className="sf-home sf-shop">
       <header className="sf-shop__head">
-        <span className="sf-kicker"><a href="/">Stush</a> / Shop</span>
+        <span className="sf-kicker"><a href="/">STUSH</a> / Shop</span>
         <h1>The wardrobe.</h1>
       </header>
       <SaleBand compact />

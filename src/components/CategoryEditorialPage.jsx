@@ -61,7 +61,7 @@ export function categoryMetadata(key) {
   const config = EDITS[key];
   const category = STUSH_CATEGORIES.find(item => item.key === key);
   if (!config || !category) return null;
-  return { title: `${category.label} — STUSH`, description: `${category.label}, Fall/Winter 2026. ${config.intro}` };
+  return { title: `${category.label} — STUSH`, description: `${category.label}, Winter 2026 — 25% off for the Winter Sale. ${config.intro}` };
 }
 
 export default async function CategoryEditorialPage({ categoryKey }) {

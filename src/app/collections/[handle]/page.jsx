@@ -42,7 +42,7 @@ export default async function CollectionPage({ params }) {
   return (
     <>
       <header className="page-head page-head--collection page-head--collection-browser">
-        <span className="page-head__crumb"><a href="/">Stush</a> / <a href="/collections">Collections</a> / {col.title}</span>
+        <span className="page-head__crumb"><a href="/">STUSH</a> / <a href="/collections">Collections</a> / {col.title}</span>
         <span className="page-head__season">FALL / WINTER 26</span>
         <h1 className="page-head__title">Shop <em>STUSH</em></h1>
         <p className="collection-intro">Browse one focused edit. Product-only merchandising, clean categories and no duplicate inventory walls.</p>

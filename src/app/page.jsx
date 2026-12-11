@@ -22,7 +22,17 @@ export default async function HomePage() {
   const tiles = TILE_ORDER.filter(key => counts[key] > 0 && STUSH_CATEGORY_CAMPAIGN[key]).slice(0, 4)
     .map(key => ({ ...STUSH_CATEGORIES.find(category => category.key === key), count: counts[key], art: STUSH_CATEGORY_CAMPAIGN[key] }));
 
-  const spotlightKey = ['outerwear', 'hoodies', 'jerseys', 'tops'].find(key => inStock.filter(card => card.categories.includes(key) && !shown.has(card.id)).length >= 4);
+  // Winter Edit: outerwear + heavy fleece, alternating, not already in New in.
+  const outer = inStock.filter(card => card.category === 'outerwear' && !shown.has(card.id));
+  const fleece = inStock.filter(card => card.category === 'hoodies' && !shown.has(card.id));
+  const winterCards = [];
+  for (let i = 0; winterCards.length < 8 && (i < outer.length || i < fleece.length); i += 1) {
+    if (outer[i]) winterCards.push(outer[i]);
+    if (fleece[i] && winterCards.length < 8) winterCards.push(fleece[i]);
+  }
+  winterCards.forEach(card => shown.add(card.id));
+
+  const spotlightKey = ['jerseys', 'tops', 'bottoms', 'hoodies'].find(key => inStock.filter(card => card.categories.includes(key) && !shown.has(card.id)).length >= 4);
   const spotlight = spotlightKey ? STUSH_CATEGORIES.find(category => category.key === spotlightKey) : null;
   const spotlightCards = spotlight ? inStock.filter(card => card.categories.includes(spotlightKey) && !shown.has(card.id)).slice(0, 8) : [];
 
@@ -57,7 +67,7 @@ export default async function HomePage() {
       <section className="sf-section sf-section--first" data-qa="home-new-in">
         <header className="sf-head">
           <div>
-            <span className="sf-kicker">Fall / Winter 26 · Atlanta</span>
+            <span className="sf-kicker sf-kicker--winter">Winter 26 · Atlanta</span>
             <h1>New in.</h1>
           </div>
           <a href="/shop" className="sf-link">Shop all {cards.length} pieces →</a>
@@ -66,6 +76,22 @@ export default async function HomePage() {
           {newest.map((card, index) => <ShopCard key={card.id} product={card} priority={index < 4} />)}
         </div>
       </section>
+
+      {winterCards.length > 0 && (
+        <section className="winter-edit" aria-label="The Winter Edit">
+          <header className="sf-head winter-edit__head">
+            <div>
+              <span className="sf-kicker sf-kicker--winter">The Winter Edit</span>
+              <h2>Built for the cold.</h2>
+              <p>Heavyweight fleece, varsity jackets and real outerwear. 25% off, and your second piece is 50% off.</p>
+            </div>
+            <a href="/collections/outerwear" className="sf-link">Shop outerwear →</a>
+          </header>
+          <div className="sf-grid">
+            {winterCards.map(card => <ShopCard key={card.id} product={card} />)}
+          </div>
+        </section>
+      )}
 
       {tiles.length > 0 && (
         <section className="sf-section sf-section--tight" aria-label="Shop by category">

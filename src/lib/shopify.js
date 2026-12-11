@@ -122,6 +122,16 @@ export function cartAddUrl(variantId, quantity = 1) {
   return `${CART_ORIGIN}/cart/${variantId}:${quantity}?${BRAND_CART_QUERY}`;
 }
 
+// Whole-bag checkout: /cart/ID:QTY,ID:QTY sends every piece to Shopify checkout
+// at once. Automatic discounts (Winter Sale) apply there with no code.
+export function cartMultiUrl(lines = []) {
+  const items = lines
+    .filter(line => line?.variantId && line.quantity > 0)
+    .map(line => `${String(line.variantId).replace(/^gid:\/\/shopify\/ProductVariant\//, '')}:${line.quantity}`);
+  if (!items.length) return `${CART_ORIGIN}/cart?${BRAND_CART_QUERY}`;
+  return `${CART_ORIGIN}/cart/${items.join(',')}?${BRAND_CART_QUERY}`;
+}
+
 export function productUrl(handle) {
   return `${CART_ORIGIN}/products/${handle}?${BRAND_SOURCE_QUERY}`;
 }

@@ -1,3 +1,5 @@
+import { coverOverride, stushName } from '@/lib/stush-catalog';
+
 const STOCK_MODEL_MEDIA = /\b(model|lifestyle|on[- ]?body|wearing|worn by|person|people|man|woman|male|female|mock[- ]?up|stock photo|studio model)\b/i;
 const BACK_VIEW_MEDIA = /\b(back|rear|reverse|backside|back view)\b/i;
 const APPROVED_COMMERCE_MEDIA = /\b(front|hero|main|product|flat|flatlay|flat lay|detail|close[- ]?up|isolated|ghost mannequin|garment|product only)\b/i;
@@ -53,6 +55,10 @@ export function getCommerceLeadImage(product) {
   const images = product?.images || [];
   if (!images.length) return null;
 
+  // Same base garment, different design: use the hand-picked distinct cover.
+  const override = coverOverride(product);
+  if (override?.cover) return override.cover;
+
   const explicitFront = images.find(image => {
     const text = imageText(image);
     return !isRejected(image, product) && /\b(front|hero|main|product only|isolated|ghost mannequin)\b/i.test(text);
@@ -99,6 +105,8 @@ export function getCommerceGalleryImages(product) {
 }
 
 export function getCommerceHoverImage(product) {
+  const override = coverOverride(product);
+  if (override?.cover) return override.hover || null;
   const gallery = getCommerceGalleryImages(product);
   if (gallery.length < 2) return null;
 
@@ -122,7 +130,7 @@ export function getCommerceCardProduct(product) {
   const variant = product?.variants?.find(item => item.available !== false) || product?.variants?.[0];
   return {
     id: product?.id,
-    title: product?.title || '',
+    title: stushName(product),
     handle: product?.handle || '',
     price: variant?.price || null,
     available: variant?.available !== false,

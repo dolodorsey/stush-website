@@ -1,16 +1,13 @@
 import Image from 'next/image';
 import { getProducts } from '@/lib/shopify';
-import CurtainCard from '@/components/CurtainCard';
+import ShopCard from '@/components/ShopCard';
+import { toShopCard } from '@/lib/stush-shop-cards';
+import { stushName } from '@/lib/stush-catalog';
 import { groupStushProducts, sortStushProducts, STUSH_CATEGORIES } from '@/lib/stush-categories';
-import { getCommerceCardProduct, getCommerceLeadImage } from '@/lib/stush-merchandising';
+import { getCommerceLeadImage } from '@/lib/stush-merchandising';
 import { STUSH_CATEGORY_CAMPAIGN, STUSH_HOUSE_WORLD } from '@/lib/stush-campaign-assets';
 
 const EDITS = {
-  essentials: {
-    kicker: 'FOUNDATION / FALL 26', titleA: 'THE DAILY', titleB: 'CODE.',
-    intro: 'The pieces that make the rest of the wardrobe work: weight, proportion and repeat wear without disappearing into basics.',
-    code: ['WEIGHT', 'LAYER', 'REPEAT'], layout: 'foundation', campaignLine: 'THE PIECES THAT MAKE THE REST OF THE ROOM WORK.',
-  },
   women: {
     kicker: 'WOMEN / FALL 26', titleA: 'CUT FOR', titleB: 'PRESENCE.',
     intro: 'Cropped proportion, strong lines and pieces built to change the room before the conversation starts.',
@@ -41,22 +38,15 @@ const EDITS = {
     intro: 'Width, drape and movement. The lower half is treated as architecture instead of an afterthought.',
     code: ['DRAPE', 'WIDTH', 'MOVEMENT'], layout: 'runway', campaignLine: 'PROPORTION STARTS AT THE FLOOR.',
   },
-  accessories: {
-    kicker: 'FINISHING PIECES / FALL 26', titleA: 'THE LAST', titleB: 'DETAIL.',
-    intro: 'Small objects with enough identity to finish the whole silhouette. Scale matters more when the object is smaller.',
-    code: ['DETAIL', 'SCALE', 'FINISH'], layout: 'macro', campaignLine: 'THE SMALLEST OBJECT CAN HOLD THE WHOLE LOOK.',
-  },
 };
 
 const HOUSE_BACKDROPS = {
-  essentials: STUSH_HOUSE_WORLD.chrome,
   women: STUSH_HOUSE_WORLD.dressingRoom,
   outerwear: STUSH_HOUSE_WORLD.rainyBoutique,
   hoodies: STUSH_HOUSE_WORLD.crystal,
   jerseys: STUSH_HOUSE_WORLD.rainyBoutique,
   tops: STUSH_HOUSE_WORLD.chrome,
   bottoms: STUSH_HOUSE_WORLD.roses,
-  accessories: STUSH_HOUSE_WORLD.dressingRoom,
 };
 
 function media(product) {
@@ -64,8 +54,6 @@ function media(product) {
   const src = image?.src || image?.url || null;
   return src ? { src, alt: image?.alt || image?.altText || product?.title || 'STUSH product' } : null;
 }
-
-function cleanTitle(title = '') { return title.replace(/^Stush\s*[—-]\s*/i, ''); }
 
 export function isEditorialCategory(key) { return Boolean(EDITS[key]); }
 
@@ -84,7 +72,7 @@ export default async function CategoryEditorialPage({ categoryKey }) {
   const allProducts = sortStushProducts(await getProducts({ limit: 250 }));
   const grouped = groupStushProducts(allProducts);
   const rawProducts = grouped[categoryKey] || [];
-  const products = rawProducts.map(getCommerceCardProduct).filter(product => product.coverImage);
+  const products = rawProducts.map(toShopCard).filter(product => product.cover);
   const heroProducts = rawProducts.map(product => ({ product, media: media(product) })).filter(item => item.media).slice(0, 3);
   const adjacent = STUSH_CATEGORIES.filter(item => item.key !== categoryKey && (grouped[item.key] || []).length > 0).slice(0, 3);
   const campaign = STUSH_CATEGORY_CAMPAIGN[categoryKey];
@@ -113,7 +101,7 @@ export default async function CategoryEditorialPage({ categoryKey }) {
           {heroProducts.length > 0 ? heroProducts.map(({ product, media: image }, index) => (
             <a className={`edit-stage__piece edit-stage__piece--${index + 1}`} href={`/products/${product.handle}`} key={product.id}>
               <Image src={image.src} alt={image.alt} fill sizes="(max-width: 760px) 82vw, 45vw" priority={index === 0} />
-              <span>{String(index + 1).padStart(2, '0')} / {cleanTitle(product.title)}</span>
+              <span>{String(index + 1).padStart(2, '0')} / {stushName(product)}</span>
             </a>
           )) : (
             <div className="edit-stage__empty"><span>THE {category.label.toUpperCase()} EDIT IS BEING CURATED.</span></div>
@@ -142,10 +130,10 @@ export default async function CategoryEditorialPage({ categoryKey }) {
       <section className="edit-product-floor" id="pieces" data-product-count={products.length}>
         <header className="edit-product-floor__head">
           <div><span className="edit-kicker">THE LIVE EDIT</span><h2>{category.label}</h2></div>
-          <p>Real STUSH product photography. Live names and pricing. No concept garments.</p>
+          <p>Winter Sale pricing shown. Pick color and size right on the piece and add it to your bag.</p>
         </header>
         {products.length ? (
-          <div className="edit-product-grid">{products.map((product, index) => <CurtainCard key={product.id} product={product} priority={index < 4} />)}</div>
+          <div className="sf-home sf-home--embed"><div className="sf-grid">{products.map((product, index) => <ShopCard key={product.id} product={product} priority={index < 4} />)}</div></div>
         ) : (
           <div className="edit-empty">This edit is being loaded. <a href="/shop">Shop the full wardrobe ↗</a></div>
         )}

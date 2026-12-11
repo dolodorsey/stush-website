@@ -1,15 +1,25 @@
 import { getProductByHandle, plainDescription } from '@/lib/shopify';
 import { redirect } from 'next/navigation';
 import ProductInteractive from '@/components/ProductInteractive';
+import { coverColor, stushName } from '@/lib/stush-catalog';
+import { getCommerceLeadImage } from '@/lib/stush-merchandising';
 
 export const dynamic = 'force-dynamic';
 
-const STORE_URL = "https://bodgeaworldwide.myshopify.com";
 const SITE_URL = 'https://stushusa.com';
 
-function productMetadataTitle(title = '') {
-  const cleaned = title.replace(/^stush\s*[—–-]\s*/i, '').trim();
+function productMetadataTitle(product) {
+  const cleaned = stushName(product);
   return cleaned ? `${cleaned} — STUSH` : 'STUSH — Dressed for the Room';
+}
+
+// Supplier descriptions repeat the old product title; show the STUSH name.
+function describe(product) {
+  const html = product.body_html || '';
+  const name = stushName(product);
+  const old = String(product.title || '').trim();
+  if (!old || old === name) return html;
+  return html.split(old).join(name);
 }
 
 export async function generateMetadata({ params }) {
@@ -19,8 +29,8 @@ export async function generateMetadata({ params }) {
     description: 'Shop the current STUSH collection.',
   };
 
-  const title = productMetadataTitle(product.title);
-  const description = plainDescription(product.body_html, 160);
+  const title = productMetadataTitle(product);
+  const description = plainDescription(describe(product), 160);
   const url = `${SITE_URL}/products/${product.handle}`;
   const image = product.image?.src || product.images?.[0]?.src;
 
@@ -34,7 +44,7 @@ export async function generateMetadata({ params }) {
       url,
       siteName: 'STUSH',
       type: 'website',
-      ...(image ? { images: [{ url: image, alt: product.title }] } : {}),
+      ...(image ? { images: [{ url: image, alt: stushName(product) }] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -55,8 +65,9 @@ export default async function ProductPage({ params }) {
   return (
     <ProductInteractive
       product={product}
-      store={STORE_URL}
-      descriptionHtml={product.body_html || ''}
+      displayTitle={stushName(product)}
+      initialColor={coverColor(product, getCommerceLeadImage(product))}
+      descriptionHtml={describe(product)}
     />
   );
 }

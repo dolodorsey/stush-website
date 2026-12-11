@@ -35,7 +35,7 @@ export default async function CollectionsPage() {
         <span className="page-head__crumb"><a href="/">Stush</a> / Collections</span>
         <span className="page-head__season">FALL / WINTER 26</span>
         <h1 className="page-head__title">Shop by <em>Wardrobe</em></h1>
-        <p className="collection-intro">Eight distinct rooms inside one house: foundation, women, outerwear, fleece, sport, first layers, bottoms and finishing pieces.</p>
+        <p className="collection-intro">Five rooms and one women’s edit: outerwear, hoodies & crews, jerseys & polos, tees & tanks and bottoms. Everything is 25% off for the Winter Sale.</p>
       </header>
 
       <section className="category-landing category-landing--v2 stush-campaign-art">
@@ -50,7 +50,7 @@ export default async function CollectionsPage() {
         </a>
 
         <div className="collections-motion-band stush-house-backdrop" style={{ '--stush-house-bg': `url(${STUSH_HOUSE_WORLD.rainyBoutique.src})` }}>
-          <div className="collections-motion-band__copy"><span>HOUSE MOTION / COLLECTION INDEX</span><h2>EIGHT ROOMS.<br/><em>ONE HOUSE.</em></h2><p>Every category keeps its own personality while the STUSH atmosphere connects the entire wardrobe.</p></div>
+          <div className="collections-motion-band__copy"><span>HOUSE MOTION / COLLECTION INDEX</span><h2>FIVE ROOMS.<br/><em>ONE HOUSE.</em></h2><p>Every category keeps its own personality while the STUSH atmosphere connects the entire wardrobe.</p></div>
           <SecondaryHouseFilm compact label="STUSH secondary collection animation" />
         </div>
 

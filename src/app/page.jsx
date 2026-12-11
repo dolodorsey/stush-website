@@ -4,10 +4,11 @@ import ShopCard from '@/components/ShopCard';
 import { STUSH_CATEGORIES, groupStushProducts, sortStushProducts } from '@/lib/stush-categories';
 import { STUSH_CATEGORY_CAMPAIGN, STUSH_HOUSE_WORLD } from '@/lib/stush-campaign-assets';
 import { toShopCard } from '@/lib/stush-shop-cards';
+import SaleBand from '@/components/SaleBand';
 
 export const dynamic = 'force-dynamic';
 
-const TILE_ORDER = ['women', 'outerwear', 'jerseys', 'hoodies', 'tops', 'bottoms', 'essentials', 'accessories'];
+const TILE_ORDER = ['outerwear', 'hoodies', 'jerseys', 'women', 'tops', 'bottoms'];
 
 export default async function HomePage() {
   const raw = sortStushProducts(await getProducts({ limit: 250 }));
@@ -41,6 +42,8 @@ export default async function HomePage() {
           aria-hidden="true"
         />
       </section>
+
+      <SaleBand />
 
       <nav className="sf-bar sf-bar--sticky sf-bar--home" aria-label="Shop by category">
         <div className="sf-chips">

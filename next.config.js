@@ -29,9 +29,15 @@ const nextConfig = {
       { source: '/partnerships', destination: '/forms/sponsor', permanent: false },
       // Preserve traffic from retired Shopify collection handles instead of
       // turning old campaign/search links into dead ends.
-      { source: '/collections/all', destination: '/collections/stush', permanent: true },
-      { source: '/collections/the-outerwear-vault', destination: '/collections/stush', permanent: true },
-      { source: '/collections/the-sets-edit', destination: '/collections/stush', permanent: true },
+      { source: '/collections/all', destination: '/shop', permanent: true },
+      // 2026-12-11: categories cut from eight to five + Women. Retired rooms
+      // and the brand-collection browser land on the shop floor.
+      { source: '/collections/stush', destination: '/shop', permanent: false },
+      { source: '/collections/essentials', destination: '/shop', permanent: false },
+      { source: '/collections/accessories', destination: '/shop', permanent: false },
+      { source: '/sale', destination: '/shop', permanent: false },
+      { source: '/collections/the-outerwear-vault', destination: '/collections/outerwear', permanent: true },
+      { source: '/collections/the-sets-edit', destination: '/shop', permanent: true },
     ];
   },
   async headers() {

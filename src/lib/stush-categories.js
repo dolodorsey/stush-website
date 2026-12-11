@@ -1,23 +1,35 @@
+// 2026-12-11: five garment groups + one Women edit (was eight overlapping
+// groups sorted by guessing at words in titles). Every piece lands in exactly
+// one garment group, decided by its Shopify product type first.
 export const STUSH_CATEGORIES = [
-  { key: 'essentials', label: 'Essentials', eyebrow: 'Fall foundation' },
-  { key: 'women', label: 'Women', eyebrow: 'Women’s edit' },
-  { key: 'outerwear', label: 'Outerwear', eyebrow: 'Jackets · layers' },
-  { key: 'hoodies', label: 'Hoodies & Sweats', eyebrow: 'Fleece · crews · zip layers' },
-  { key: 'jerseys', label: 'Jerseys & Polos', eyebrow: 'Sport · collar · uniform' },
-  { key: 'tops', label: 'Tees & Tops', eyebrow: 'Core layers' },
-  { key: 'bottoms', label: 'Bottoms', eyebrow: 'Pants · shorts · trousers' },
-  { key: 'accessories', label: 'Accessories', eyebrow: 'Finishing pieces' },
+  { key: 'outerwear', label: 'Outerwear', eyebrow: 'Jackets · varsity · vests' },
+  { key: 'hoodies', label: 'Hoodies & Crews', eyebrow: 'Hoodies · zips · crewnecks' },
+  { key: 'jerseys', label: 'Jerseys & Polos', eyebrow: 'Jerseys · polos · sport' },
+  { key: 'tops', label: 'Tees & Tanks', eyebrow: 'Tees · long sleeves · tanks' },
+  { key: 'bottoms', label: 'Bottoms', eyebrow: 'Sweatpants · trousers · shorts' },
+  { key: 'women', label: 'Women', eyebrow: 'Cropped · fitted · flared', edit: true },
 ];
+
+// Old URLs (/collections/essentials, /shop#accessories) land on the full shop.
+export const RETIRED_CATEGORY_KEYS = ['essentials', 'accessories'];
 
 function haystack(product) {
   const tags = Array.isArray(product?.tags) ? product.tags.join(' ') : product?.tags || '';
   return `${product?.title || ''} ${product?.handle || ''} ${product?.product_type || ''} ${product?.productType || ''} ${product?.vendor || ''} ${tags}`.toLowerCase();
 }
 
+function typeOf(product) {
+  return `${product?.product_type || product?.productType || ''}`.toLowerCase();
+}
+
+function titleOf(product) {
+  return `${product?.title || ''} ${product?.handle || ''}`.toLowerCase();
+}
+
 export function isWomenProduct(product) {
   const text = haystack(product);
-  return /\b(women|woman|womens|women's|female|audience:women|gender:women|line:women|collection:women)\b/.test(text)
-    || /\b(crop|cropped|bodycon|fit:cropped)\b/.test(text);
+  return /\b(women|woman|womens|women's|women-s|female|audience:women|gender:women|line:women|collection:women)\b/.test(text)
+    || /\b(crop|cropped|bodycon|flare|flared|fit:cropped)\b/.test(text);
 }
 
 export function isEssentialsProduct(product) {
@@ -25,26 +37,32 @@ export function isEssentialsProduct(product) {
   return /\b(essential|essentials|line:essentials|collection:essentials|status:essential|status:core)\b/.test(text);
 }
 
+export function garmentKey(product) {
+  const type = typeOf(product);
+  const title = titleOf(product);
+  if (/\b(jacket|vest|coat|blazer|outerwear|bomber|varsity|windbreaker|puffer)\b/.test(type)) return 'outerwear';
+  if (/\b(hoodie|sweatshirt|crewneck|fleece)\b/.test(type)) return 'hoodies';
+  if (/\b(jersey|polo)\b/.test(type) || /\bpolo\b/.test(title)) return 'jerseys';
+  if (/\b(pant|pants|trouser|trousers|short|shorts|jogger|joggers|skirt|sweatpants?)\b/.test(type)) return 'bottoms';
+  if (/\b(t-shirt|tee|tank|top|long sleeve)\b/.test(type)) return 'tops';
+  if (/\b(cap|hat|beanie|bag|sock|socks|belt|accessory|accessories|scarf|wallet|jewelry)\b/.test(type)) return 'extras';
+  // No usable type: fall back to the title.
+  if (/\b(jacket|vest|coat|varsity|bomber)\b/.test(title)) return 'outerwear';
+  if (/\b(hoodie|sweatshirt|crew|crewneck|fleece)\b/.test(title)) return 'hoodies';
+  if (/\b(jersey|polo)\b/.test(title)) return 'jerseys';
+  if (/\b(pant|pants|sweatpant|sweatpants|trouser|short|shorts|flare)\b/.test(title)) return 'bottoms';
+  if (/\b(cap|hat|trucker|beanie)\b/.test(title)) return 'extras';
+  return 'tops';
+}
+
 export function stushCategoryKeys(product) {
-  const text = haystack(product);
-  const keys = [];
-
-  if (isEssentialsProduct(product)) keys.push('essentials');
+  const keys = [garmentKey(product)];
   if (isWomenProduct(product)) keys.push('women');
-
-  if (/\b(jacket|blazer|coat|outerwear|bomber|varsity|windbreaker|overshirt|puffer)\b/.test(text)) keys.push('outerwear');
-  else if (/\b(hoodie|hooded|sweatshirt|crewneck|fleece)\b/.test(text)) keys.push('hoodies');
-  else if (/\b(jersey|polo)\b/.test(text)) keys.push('jerseys');
-  else if (/\b(pant|pants|trouser|trousers|short|shorts|denim|jean|jeans|jogger|joggers|skirt)\b/.test(text)) keys.push('bottoms');
-  else if (/\b(hat|cap|beanie|bag|sock|socks|belt|accessory|accessories|scarf|wallet|jewelry|jewellery)\b/.test(text)) keys.push('accessories');
-  else keys.push('tops');
-
-  return [...new Set(keys)];
+  return keys;
 }
 
 export function stushCategoryKey(product) {
-  const keys = stushCategoryKeys(product);
-  return keys.find(key => !['essentials', 'women'].includes(key)) || keys[0] || 'tops';
+  return garmentKey(product);
 }
 
 function familyRank(product) {

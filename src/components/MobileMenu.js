@@ -1,18 +1,21 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useCart } from '@/components/CartProvider';
 
 const LINKS = [
-  { label: 'Collections', href: '/collections' },
-  { label: 'Shop', href: '/shop' },
-  { label: 'Essentials', href: '/collections/essentials' },
+  { label: 'Shop all', href: '/shop' },
+  { label: 'Outerwear', href: '/collections/outerwear' },
+  { label: 'Hoodies & Crews', href: '/collections/hoodies' },
+  { label: 'Jerseys & Polos', href: '/collections/jerseys' },
+  { label: 'Tees & Tanks', href: '/collections/tops' },
+  { label: 'Bottoms', href: '/collections/bottoms' },
   { label: 'Women', href: '/collections/women' },
   { label: 'Lookbook', href: '/lookbook' },
-  { label: 'Journal', href: '/journal' },
-  { label: 'Bag', href: '/cart' },
 ];
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const { count, setOpen: openBag } = useCart();
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -36,7 +39,11 @@ export default function MobileMenu() {
                 <small>{String(index + 1).padStart(2,'0')}</small><strong>{link.label}</strong><span>↗</span>
               </a>
             ))}
+            <button type="button" className="stush-mobile-menu__bag" style={{ '--menu-index': LINKS.length }} onClick={() => { setOpen(false); openBag(true); }}>
+              <small>{String(LINKS.length + 1).padStart(2,'0')}</small><strong>Bag{count ? ` (${count})` : ''}</strong><span>↗</span>
+            </button>
           </nav>
+          <div className="stush-mobile-menu__sale">Winter Sale — 25% off everything · buy one, get one 50% off</div>
           <div className="stush-mobile-menu__foot"><span>FROM ATLANTA. FOR THE WORLD.</span><span>DRESSED FOR THE ROOM.</span></div>
         </div>
       )}

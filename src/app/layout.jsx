@@ -18,7 +18,10 @@ import './shop-first.css';
 import './install-prompt.css';
 import './bag-and-sale.css';
 import './winter.css';
-import { Bodoni_Moda, DM_Mono, DM_Sans } from 'next/font/google';
+import '@fontsource-variable/bodoni-moda/wght.css';
+import '@fontsource-variable/bodoni-moda/wght-italic.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource/dm-mono/latin.css';
 import MobileMenu from '@/components/MobileMenu';
 import NavScroll from '@/components/NavScroll';
 import ExperienceLayer from '@/components/ExperienceLayer';
@@ -27,9 +30,6 @@ import { CartProvider } from '@/components/CartProvider';
 import CartDrawer, { BagButton } from '@/components/CartDrawer';
 import Snowfall from '@/components/Snowfall';
 
-const serif = Bodoni_Moda({ subsets: ['latin'], weight: ['400','500','600','700'], style: ['normal','italic'], variable: '--font-stush-serif', display: 'swap' });
-const sans = DM_Sans({ subsets: ['latin'], weight: ['300','400','500','700'], variable: '--font-stush-sans', display: 'swap' });
-const mono = DM_Mono({ subsets: ['latin'], weight: ['300','400','500'], variable: '--font-stush-mono', display: 'swap' });
 
 export const metadata = {
   metadataBase: new URL('https://stushusa.com'),
@@ -53,7 +53,7 @@ const ANNOUNCE_LINES = ['Winter Sale — 25% off everything','Buy one, get one 5
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" style={{ '--font-stush-serif': "'Bodoni Moda Variable'", '--font-stush-sans': "'DM Sans Variable'", '--font-stush-mono': "'DM Mono'" }}>
       <body>
         <CartProvider>
         <ExperienceLayer />

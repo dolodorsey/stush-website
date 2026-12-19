@@ -241,9 +241,11 @@ async function assertStushIntakeDirectory(page,route) {
 
 async function capture(viewport,routes,{fullPage=true}={}) {
   const context=await browser.newContext({viewport});
-  for(const[name,route]of routes){
+  for(const[name,requested]of routes){
     const page=await context.newPage();
-    await openAndAssert(page,route);
+    await openAndAssert(page,requested);
+    const route = ['/collections/essentials','/collections/accessories'].includes(requested) ? '/shop' : requested;
+    if (route !== requested && new URL(page.url()).pathname !== route) throw new Error(requested + ' must redirect to ' + route);
     await warmVisualAssets(page);
 
     const screenshotPath=path.join(outDir,`${name}-${viewport.width}x${viewport.height}.png`);

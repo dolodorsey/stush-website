@@ -58,13 +58,22 @@ jobs:
             exit 1
           fi
 
-          for path in all the-outerwear-vault the-sets-edit; do
-            headers="$(curl --silent --show-error --head --max-time 5 "http://127.0.0.1:3000/collections/$path" | tr -d '\r')"
-            printf '%s\n' "$headers" | grep -Eiq '^location: /collections/stush$'
+          check_redirect() {
+            local result
+            result="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:3000/collections/$1")"
+            echo "$1 -> $result"
+            test "$result" = "$2 http://127.0.0.1:3000$3"
+          }
+          check_redirect all 308 /shop
+          check_redirect the-outerwear-vault 308 /collections/outerwear
+          check_redirect the-sets-edit 308 /shop
+          for path in essentials accessories stush; do
+            check_redirect "$path" 307 /shop
           done
 
-          for path in women essentials outerwear hoodies jerseys tops bottoms accessories; do
-            status="$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000/collections/$path")"
+          for path in shop get collections/{women,outerwear,hoodies,jerseys,tops,bottoms}; do
+            status="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "http://127.0.0.1:3000/$path")"
+            echo "$path -> $status"
             test "$status" = "200"
           done
 
